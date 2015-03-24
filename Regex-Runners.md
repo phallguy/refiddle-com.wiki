@@ -17,10 +17,10 @@ The service should return JSON like the following
 
 ```javscript
 {
-  "10":[10,7],
-  "name":[38,7],
-  "365": [365,13,"nomatch"],
-  "matchSummary": {
+  "10":[10,7],                # Match at index 10
+  "name":[38,7],              # Named match at index 38
+  "365": [365,13,"nomatch"],  # Corpus test failure
+  "matchSummary": { 
     "total":2
   }
 }
