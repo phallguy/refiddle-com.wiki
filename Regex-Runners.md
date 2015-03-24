@@ -13,22 +13,26 @@ pattern | The regular expression. Either raw `[a-z]*` or literal `/[a-z]*/` form
 corpus_text | The body of the corpus text to be matched against the pattern.
 replace_text | The text to replace matched patterns with.
 
-
-#### Standard Matches
-Given 
-
 The service should return JSON like the following
 
 ```javscript
 {
   "10":[10,7],
   "name":[38,7],
+  "365": [365,13,"nomatch"],
   "matchSummary": {
     "total":2
   }
 }
 ```
 
-The results consist of several numbered or named matches whose value is an array of start index and length of the match.
+The results consist of several numbered or named matches whose value is an array of start index and length of the match, and for corpus tests, if the entry is a match or nomatch.
 
-`matchSummary` 
+`matchSummary` is a summary of the match results
+
+Field | Description
+------|------------
+total | The total number of matches from the corpus text.
+tests | true/false if the corpus text includes tests.
+passed | The number of corpus tests that passed.
+failed | The number of corpus tests that failed.
