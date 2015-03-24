@@ -1,1 +1,34 @@
-refiddle.com
+Refiddle uses dialect specific runners to parse and highlight regular expressions and their corpus texts. Currently, refiddle knows only 3 dialects JavaScript, Ruby and .NET. 
+
+### I need your help! 
+
+I'm looking for help building dialect runners for PHP, Perl, Python, Java or any other common Regular Expression system. Providing support for this is really easy, just provide a web service that responds to the following actions.
+
+
+### POST /evaluate 
+
+Form Data | Description
+----------|------------
+pattern | The regular expression. Either raw `[a-z]*` or literal `/[a-z]*/` formats.
+corpus_text | The body of the corpus text to be matched against the pattern.
+replace_text | The text to replace matched patterns with.
+
+
+#### Standard Matches
+Given 
+
+The service should return JSON like the following
+
+```javscript
+{
+  "10":[10,7],
+  "name":[38,7],
+  "matchSummary": {
+    "total":2
+  }
+}
+```
+
+The results consist of several numbered or named matches whose value is an array of start index and length of the match.
+
+`matchSummary` 
