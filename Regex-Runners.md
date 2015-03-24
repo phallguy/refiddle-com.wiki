@@ -7,11 +7,13 @@ I'm looking for help building dialect runners for PHP, Perl, Python, Java or any
 
 ### POST /evaluate 
 
+Matches the corpus text against the pattern and runs any corpus tests.
+
 Form Data | Description
 ----------|------------
 pattern | The regular expression. Either raw `[a-z]*` or literal `/[a-z]*/` formats.
 corpus_text | The body of the corpus text to be matched against the pattern.
-replace_text | The text to replace matched patterns with.
+
 
 The service should return JSON like the following
 
@@ -36,3 +38,21 @@ total | The total number of matches from the corpus text.
 tests | true/false if the corpus text includes tests.
 passed | The number of corpus tests that passed.
 failed | The number of corpus tests that failed.
+
+### POST /replace 
+
+Replace the matched patterns in corpus_text with replace_text.
+
+Form Data | Description
+----------|------------
+pattern | The regular expression. Either raw `[a-z]*` or literal `/[a-z]*/` formats.
+corpus_text | The body of the corpus text to be matched against the pattern.
+replace_text | The text to replace matched patterns with.
+
+The service should return JSON like the following
+
+```javascript
+{
+  "replace" : "...replaced text..."
+}
+```
